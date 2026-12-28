@@ -33,6 +33,7 @@ To try it before releasing, build the frontend, run `scripts/bundle.sh`, and cho
 - Keep everything that has to last in `DATA_DIR`. The rest is replaced with each update.
 - Changes to the database's tables have to work on existing data. If a new version doesn't start, dash-manager puts the old one and its data back.
 - Give every environment variable of your own an entry under `settings` in `dash-app.json`, and it becomes a field in dash-manager.
+- `/api/summary` is what dash-manager shows on its page: a few numbers, things that need attention, and what happened lately. Change it along with the example.
 - Keep `/api/health` open without a password. It's how dash-manager knows the app is up.
 
 ## Development

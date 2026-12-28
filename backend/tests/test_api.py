@@ -30,3 +30,13 @@ def test_private_hides_everything_but_the_health_check(client, monkeypatch):
     monkeypatch.setattr(config, "PRIVATE", True)
     assert client.get("/api/entries").status_code == 401
     assert client.get("/api/health").status_code == 200
+
+
+def test_summary_for_dash_manager(client, monkeypatch):
+    monkeypatch.setattr(config, "PRIVATE", True)
+    monkeypatch.setattr(config, "SUMMARY_TOKEN", "token")
+    assert client.get("/api/summary").status_code == 401
+    assert client.get("/api/summary", headers={"Authorization": "Bearer wrong"}).status_code == 401
+    manager = {"Authorization": "Bearer token"}
+    assert client.get("/api/summary", headers=manager).json()["notices"][0]["id"] == "empty"
+    assert client.get("/api/entries", headers=manager).status_code == 401  # good for the summary only

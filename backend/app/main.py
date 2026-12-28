@@ -28,6 +28,8 @@ app = FastAPI(title="My Dashboard", docs_url=None, redoc_url=None, openapi_url=N
 async def private_mode(request: Request, call_next):
     """With PRIVATE on, no data leaves without the password. Page files hold no data, so they still load."""
     path = request.url.path
+    if path == "/api/summary" and auth.is_manager(request):
+        return await call_next(request)
     if config.PRIVATE and path.startswith("/api/") and path not in PUBLIC_API and not auth.authenticated(request):
         return JSONResponse({"detail": "This dashboard is locked."}, 401)
     return await call_next(request)
@@ -41,6 +43,19 @@ class EntryIn(BaseModel):
 @app.get("/api/entries")
 def list_entries():
     return db.query("SELECT * FROM entries ORDER BY id DESC")
+
+
+@app.get("/api/summary")
+def manager_summary():
+    """What dash-manager shows on its page. Each list can be empty."""
+    entries = list_entries()
+    return {
+        "stats": [{"label": "Entries", "value": str(len(entries))}],
+        # Things that need attention: level is "info" or "warning". Someone can dismiss one, and it stays away until
+        # its id changes.
+        "notices": [{"id": "empty", "level": "info", "text": "Nothing has been entered yet"}] if not entries else [],
+        "recent": [{"at": e["created_at"], "text": e["text"]} for e in entries[:5]],
+    }
 
 
 @app.post("/api/entries", dependencies=ADMIN)
