@@ -18,7 +18,7 @@ export default function App() {
   return (
     <div className="flex min-h-svh flex-col">
       <header className="sticky top-0 z-20 border-b bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-screen-xl items-center justify-between px-4">
+        <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between px-4">
           <div className="flex items-center gap-2 font-semibold">
             <img src="/favicon.svg" alt="" className="size-7" /> My Dashboard
           </div>
@@ -27,7 +27,7 @@ export default function App() {
           </Button>
         </div>
       </header>
-      <main className="mx-auto flex w-full max-w-screen-xl flex-1 flex-col gap-4 px-3 py-4 sm:px-4 sm:py-6">
+      <main className="mx-auto flex w-full max-w-screen-2xl flex-1 flex-col gap-4 px-3 py-4 sm:px-4 sm:py-6">
         {error && (
           <p role="alert" className="p-12 text-center text-muted-foreground">
             Couldn’t reach the server: {error.message}
