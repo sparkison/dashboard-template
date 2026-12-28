@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "id": "my-dashboard",
+  "name": "My Dashboard",
+  "description": "What this dashboard is for",
+  "version": "dev",
+  "icon": "static/favicon.svg",
+  "port": 7230,
+  "private": true,
+  "settings": []
+}
