@@ -14,7 +14,8 @@ A starting point for a self-hosted dashboard that [dash-manager](https://github.
    ```
 
 3. Write a description in `dash-app.json` and draw an icon in `frontend/public/favicon.svg`.
-4. Replace the example, which is marked in `backend/app/db.py`, `backend/app/main.py` and `frontend/src/App.tsx`.
+4. Replace this README. The other dashboards, such as [Jarvis](https://github.com/sparkison/jarvis), use this order: what it does, Screenshots, Run it, In dash-manager, anything of its own, Development, License.
+5. Replace the example, which is marked in `backend/app/db.py`, `backend/app/main.py` and `frontend/src/App.tsx`.
 
 ## Release it
 
@@ -24,9 +25,26 @@ Push a version tag. GitHub Actions tests it and adds the bundle dash-manager ins
 git tag v1.0.0 && git push origin v1.0.0
 ```
 
-Then paste the repository's link in dash-manager. Later tags show up there as updates.
+Then paste the repository's link in dash-manager. Later tags show up there as updates, and the footer shows the version.
 
 To try it before releasing, build the frontend, run `scripts/bundle.sh`, and choose the file it makes under **Install from a file**.
+
+## Run it by itself
+
+```sh
+docker compose up -d --build
+```
+
+Open `http://<your-server>:7230`. Everything is stored in `./data`; back that folder up.
+
+| Variable | Default | |
+|---|---|---|
+| `PORT` | `7230` | Port to open it on, if another app has that one |
+| `ADMIN_PASSWORD` | *(none)* | Password for making changes |
+| `PRIVATE` | `false` | Ask for the password before showing anything |
+| `TZ` | `America/Denver` | Time zone |
+
+It's meant for a home network. Don't expose it to the internet without authentication in front, such as Cloudflare Access.
 
 ## Rules for running in dash-manager
 
@@ -40,13 +58,15 @@ To try it before releasing, build the frontend, run `scripts/bundle.sh`, and cho
 
 ```sh
 cd backend && uv venv --seed --python 3.12 .venv && .venv/bin/pip install -r requirements-dev.txt
-DATA_DIR=../data .venv/bin/uvicorn app.main:app --reload --port 7230   # API
+DATA_DIR=../data .venv/bin/uvicorn app.main:app --reload --port 7230   # API on :7230
 
-cd frontend && npm install && npm run dev                              # app on :5173, using that API
+cd frontend && npm install && npm run dev   # app on :5173, using that API
 ```
+
+Without [uv](https://docs.astral.sh/uv/), use `python3.12 -m venv .venv` instead.
 
 Checks: `ruff check` in the root, `pytest` in `backend`, and `npm run lint` and `npm run build` in `frontend`.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 [sparkison](https://github.com/sparkison)
