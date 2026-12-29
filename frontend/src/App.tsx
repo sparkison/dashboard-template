@@ -20,7 +20,7 @@ export default function App() {
       <header className="sticky top-0 z-20 border-b bg-background/80 pt-[env(safe-area-inset-top)] backdrop-blur">
         <div className="mx-auto flex h-14 max-w-screen-2xl items-center justify-between px-4">
           <div className="flex items-center gap-2 font-semibold">
-            <img src="/favicon.svg" alt="" className="size-7" /> My Dashboard
+            <img src="favicon.svg" alt="" className="size-7" /> My Dashboard
           </div>
           <Button variant="ghost" size="icon" aria-label="Toggle theme" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
             {resolvedTheme === "dark" ? <Sun /> : <Moon />}

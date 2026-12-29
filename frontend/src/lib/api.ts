@@ -2,7 +2,7 @@ export type AuthStatus = { required: boolean; authenticated: boolean; private: b
 export type Entry = { id: number; text: string; created_at: number }
 
 async function request<T>(path: string, method = "GET", body?: unknown): Promise<T> {
-  const res = await fetch(`/api/${path}`, {
+  const res = await fetch(`api/${path}`, {
     method,
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },
     body: body === undefined ? undefined : JSON.stringify(body),
